@@ -36,6 +36,7 @@ public class RadioStream extends InputStream {
                     ByteBuffer buffer = ByteBuffer.allocate(BUFFER_SIZE);
                     IOUtils.read(Channels.newChannel(stream), buffer);
                     buffer.flip();
+                    if (!buffer.hasRemaining()) break; // end of stream
 
                     if (this.closed.get()) break;
                     if (buffer.hasRemaining()) {
